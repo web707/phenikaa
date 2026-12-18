@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f5f1">
+  <title>Nhà thi đấu Phenikaa | Mô hình 3D</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+  <header class="header">
+    <div class="brand"><span class="mark" aria-hidden="true">P<span></span></span><span>PHENIKAA<small>NHÀ THI ĐẤU</small></span></div>
+    <nav aria-label="Tài nguyên"><button id="reference" class="quiet">Ảnh đối chiếu</button><a href="https://vrtour.phenikaa-uni.edu.vn/" target="_blank" rel="noopener">Tour 360° ↗</a></nav>
+  </header>
+  <main>
+    <div class="intro">
+      <div><div class="eyebrow"><span></span> MÔ HÌNH 3D</div><h1>Nhà thi đấu Phenikaa</h1></div>
+      <p>Tập làm quen với nhà thi đấu và vị trí ba thảm Taekwondo trước ngày thi.</p>
+    </div>
+    <div class="workspace">
+      <section class="viewer" aria-label="Khung xem mô hình 3D">
+        <div id="canvas"></div>
+        <div id="loading" role="status">Đang tải mô hình 3D…</div>
+        <div class="view-toolbar" aria-label="Góc nhìn">
+          <button data-view="arena" aria-pressed="true"><span class="view-icon" aria-hidden="true"></span>Trong nhà</button>
+          <button data-view="stands" aria-pressed="false"><span class="view-icon" aria-hidden="true"></span>Khán đài</button>
+          <button data-view="stairs" aria-pressed="false"><span class="view-icon" aria-hidden="true"></span>Cầu thang</button>
+          <button data-view="top" aria-pressed="false"><span class="view-icon" aria-hidden="true"></span>Từ trên</button>
+          <button data-view="outside" aria-pressed="false"><span class="view-icon" aria-hidden="true"></span>Mặt tiền</button>
+        </div>
+        <select id="stair-view" aria-label="Chọn khu vực cầu thang" hidden>
+          <option value="tunnel">Khán đài có lối giữa</option>
+          <option value="backdrop">Khán đài phía backdrop</option>
+          <option value="side">Khán đài bên</option>
+        </select>
+        <div id="labels"></div>
+        <div class="view-bottom"><div><span id="view-title">Toàn cảnh sân đấu</span><small class="mouse-hint">Kéo để xoay · Cuộn để thu phóng</small><small class="touch-hint">Vuốt để xoay · Chụm để thu phóng</small></div><div class="tools"><button id="reset" title="Đặt lại góc nhìn" aria-label="Đặt lại góc nhìn">↺</button><button id="full" title="Mở rộng khung xem" aria-label="Mở rộng khung xem" aria-pressed="false">⛶</button></div></div>
+      </section>
+      <aside>
+        <section class="panel">
+          <div class="panel-head"><div class="eyebrow"><span></span> TAEKWONDO</div><h2>Bố trí thảm</h2></div>
+          <div class="plan" id="plan" aria-label="Sơ đồ bố trí thảm"></div>
+          <div class="mat-list" id="mat-list"></div>
+          <section id="equipment" class="equipment" hidden>
+            <h3>Thiết bị</h3>
+            <div id="equipment-list"></div>
+          </section>
+          <label class="switch-row"><span>Hiện thảm trong mô hình</span><input type="checkbox" id="mats-toggle" checked><span class="switch" aria-hidden="true"></span></label>
+          <label class="switch-row"><span>Hiện backdrop và bàn đại biểu</span><input type="checkbox" id="delegates-toggle" checked><span class="switch" aria-hidden="true"></span></label>
+        </section>
+        <section class="panel scale">
+          <div><h2>Kích thước mô hình</h2><span class="flag">Ước tính</span></div>
+          <dl id="stats"></dl>
+          <p>Vị trí thảm theo sơ đồ bạn gửi. Kích thước và hướng đặt cần đối chiếu với mặt bằng của ban tổ chức.</p>
+        </section>
+      </aside>
+    </div>
+    <footer><span>Đại học Phenikaa · Hà Đông, Hà Nội</span><a href="./api/arena.json" target="_blank" rel="noopener">API dữ liệu ↗</a></footer>
+  </main>
+  <dialog id="photos"><div class="dialog-head"><h2>Ảnh đối chiếu</h2><form method="dialog"><button aria-label="Đóng">✕</button></form></div><div class="photo-grid">
+    <figure><img src="./refs/front.png" loading="lazy" decoding="async" alt="Mặt tiền mái vòm với các lam đỏ và trắng"><figcaption>Mặt tiền</figcaption></figure>
+    <figure><img src="./refs/arena.png" loading="lazy" decoding="async" alt="Sàn gỗ, khán đài xanh đỏ và mái giàn thép"><figcaption>Bên trong nhà thi đấu</figcaption></figure>
+    <figure><img src="./refs/layout.png" loading="lazy" decoding="async" alt="Hai thảm ở hàng trên và một thảm ở giữa hàng dưới"><figcaption>Sơ đồ ba thảm</figcaption></figure>
+    <figure><img src="./refs/stairs-backdrop.png" loading="lazy" decoding="async" alt="Khán đài chính với hai thang một vế đối xứng"><figcaption>Khán đài phía backdrop</figcaption></figure>
+    <figure><img src="./refs/stairs-side.png" loading="lazy" decoding="async" alt="Khán đài bên có hai cầu thang chữ T và năm ô cửa kính"><figcaption>Cầu thang khán đài bên</figcaption></figure>
+    <figure><img src="./refs/stairs-tunnel.png" loading="lazy" decoding="async" alt="Khán đài chính với lối giữa bên dưới và hai cầu thang hai vế"><figcaption>Khán đài có lối giữa</figcaption></figure>
+    <figure><img src="./refs/protectors.png" loading="lazy" decoding="async" alt="Giáp Taekwondo màu xanh và đỏ"><figcaption>Mẫu giáp Taekwondo</figcaption></figure>
+    <figure><img src="./refs/scale.png" loading="lazy" decoding="async" alt="Cân điện tử đen với bốn miếng kim loại và màn hình"><figcaption>Mẫu cân điện tử</figcaption></figure>
+  </div></dialog>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

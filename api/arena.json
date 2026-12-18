@@ -1,0 +1,22 @@
+{
+  "name": "Nhà thi đấu Đại học Phenikaa",
+  "units": "m",
+  "dimensionStatus": "estimated",
+  "shell": { "width": 74, "depth": 60, "height": 18 },
+  "floor": { "width": 44, "depth": 25.5 },
+  "mats": [
+    { "id": 1, "x": -12.85, "z": -4.8, "size": 10 },
+    { "id": 2, "x": 11.95, "z": -4.8, "size": 10 },
+    { "id": 3, "x": 0, "z": 6.05, "size": 10 }
+  ],
+  "delegates": {
+    "backdrop": { "x": 0, "z": -14.15, "width": 14.4, "height": 1.9 },
+    "tableRow": { "x": 0, "z": -12.68, "count": 6, "width": 1.95, "depth": 0.72, "gap": 0.13 }
+  },
+  "equipment": [
+    { "id": "protectors", "label": "Bàn giáp", "x": -18.4, "z": 11.2, "width": 2.35, "depth": 0.92 },
+    { "id": "scale", "label": "Cân điện tử", "x": 18.4, "z": 11.2, "width": 0.38, "depth": 0.36 }
+  ],
+  "tourUrl": "https://vrtour.phenikaa-uni.edu.vn/",
+  "areaReference": "https://phenikaalighting.com/cam-hung-chieu-sang/nha-thi-au-a-nang-ai-hoc-phenikaa.html"
+}
